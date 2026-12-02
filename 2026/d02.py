@@ -1,5 +1,4 @@
-program = open("d02.txt").read().strip()
-pattern = "roygbv"
+pattern, program = "roygbv", open("d02.txt").read().strip()
 
 def dist(a, b):
     return 6 - (pattern.index(a) - pattern.index(b)) % 6
