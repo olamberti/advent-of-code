@@ -3,14 +3,12 @@ pattern, program = "roygbv", open("d02.txt").read().strip()
 def dist(a, b):
     return 6 - (pattern.index(a) - pattern.index(b)) % 6
 
-def run(p):
-    ans, pos = 0, "r"
-    for c in p:
-        ans += dist(pos, c)
-        pos = c
-    return ans
-
-print(run(program))
+p1, pos = 0, "r"
+for c in program:
+    p1 += dist(pos, c)
+    pos = c
+    
+print(p1)
 
 p2, pos, counts = 0, "r", {c: program.count(c) for c in pattern}
 while any(counts.values()):
