@@ -1,5 +1,5 @@
 trees = {x + y*1j for y, r in enumerate(open("d03.txt"))
-                  for x, c in enumerate(r.strip()) if c == "#"}
+                  for x, c in enumerate(r) if c == "#"}
 
 p1, p2 = 0, 0
 for a in trees:
