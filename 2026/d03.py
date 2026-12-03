@@ -5,7 +5,7 @@ p1, p2 = 0, 0
 for a in trees:
     for b in trees:
         if (d := b - a).real <= 0 or d.imag < 0: continue
-        if a + d*1j in trees and b + d*1j in trees:
+        if a + (v := d*1j) in trees and b + v in trees:
             p1 += d.imag == 0
             p2 += 1
 
