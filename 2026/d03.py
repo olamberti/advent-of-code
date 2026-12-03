@@ -1,25 +1,16 @@
-trees = set()
-for y, line in enumerate(open("d03.txt")):
-    for x, char in enumerate(line.strip()):
-        if char == "#": trees.add((x, y))
-W, H = x, y
+trees = {x + y*1j for y, row in enumerate(open("d03.txt"))
+                  for x, c in enumerate(row.strip()) if c == "#"}
 
-def check_rec(x, y):
-    p1, p2 = 0, 0
-    if (x, y) not in trees: return 0
-    if x == W or y == H: return 0
-    for Dx in range(1, W - x + 1):
-        for Dy in range(0, H - y + 1):
-            if Dx == 0 and Dy == 0: continue
-            dx, dy = Dx, Dy
-            nx, ny = x, y
-            for _ in range(3):
-                nx, ny = nx + dx, ny + dy
-                dx, dy = -dy, dx
-                if (nx, ny) not in trees: break
-            else:
-                if Dy == 0: p1 += 1
-                p2 += 1
-    return p2
+p1, p2 = 0, 0
+for t1 in trees:
+    for t2 in trees:
+        if t1 == t2: continue
+        d = t2 - t1
+        if d.real <= 0 or d.imag < 0: continue
+        v = d * 1j
+        if t1 + v not in trees or t2 + v not in trees: continue
+        if d.imag == 0: p1 += 1
+        p2 += 1
 
-print(sum(check_rec(x, y) for x, y in trees))
+print(p1)
+print(p2)
