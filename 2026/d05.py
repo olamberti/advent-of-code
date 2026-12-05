@@ -11,7 +11,7 @@ def press(n, b):
 # P1
 seen = {0}
 for _ in range(3):
-    seen = {press(n, b) for n in seen for b in buttons}
+    seen |= {press(n, b) for n in seen for b in buttons}
 print(sum(seen))
 
 # P2
