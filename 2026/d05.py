@@ -8,18 +8,11 @@ def press(n, b):
     if b == "oct":  return int(oct(n)[2:])
     if b == "bksp": return n // 10
 
-# P1
-seen = {0}
-for _ in range(3):
-    seen |= {press(n, b) for n in seen for b in buttons}
-print(sum(seen))
-
-# P2
-seen, q = {0}, [0]
-while q:
-    n = q.pop()
-    for b in buttons:
-        if (m := press(n, b)) <= 9999 and m not in seen:
-            seen.add(m)
-            q.append(m)
+seen, front, p = {0}, {0}, 0
+while front or p < 3:
+    front = {m for n in front for b in buttons
+             if (m := press(n, b)) <= 9999} - seen
+    seen |= front
+    p += 1
+    if p == 3: print(sum(seen))
 print(sum(seen))
