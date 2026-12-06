@@ -9,9 +9,7 @@ def bfs(start):
     dist, q = {start: 0}, [start]
     for a in q:
         for b in grid[a]:
-            if b not in dist:
-                dist[b] = dist[a] + 1
-                q.append(b)
+            if b not in dist: dist[b] = dist[a] + 1; q.append(b)
     return dist
 
 cs = [a for a in grid if len(grid[a]) == 2]
