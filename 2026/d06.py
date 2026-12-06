@@ -23,13 +23,13 @@ dist_B, side = bfs(corner_B), dist_A[corner_B]
 print(next(a for a in grid if dist_A[a] == dist_B[a] == side))
 
 # P2
-coors = {1:(47,30), 2:(29,59), 3:(56,35)}
+cs = {1:(47,30), 2:(29,59), 3:(56,35)}
 pos = {a: ((dist_A[a]-dist_B[a]+side)//2,
-           (dist_A[a]+dist_B[a]-side)//2) for a in (1, 2, 3, 2026)}
+           (dist_A[a]+dist_B[a]-side)//2) for a in (*cs.keys(), 2026)}
 
 for i, j in ((0,1), (1,0)):
     for ox, oy in ((1,1), (1,-1), (-1,1), (-1,-1)):
         opts = {(x + ox*(pos[2026][i]-pos[a][i]),
                  y + oy*(pos[2026][j]-pos[a][j]))
-                for a, (x, y) in coors.items()}
+                for a, (x, y) in cs.items()}
         if len(opts) == 1: print(*opts.pop(), sep=",")
