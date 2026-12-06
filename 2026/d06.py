@@ -25,11 +25,10 @@ print(next(a for a in grid if d_A[a] == d_B[a] == side))
 # P2
 ref = {1:(47,30), 2:(29,59), 3:(56,35)}
 pos = {a: ((d_A[a]-d_B[a]+side)//2,
-           (d_A[a]+d_B[a]-side)//2) for a in (*ref.keys(), 2026)}
-
-for i, j in ((0,1), (1,0)):
-    for ox, oy in ((1,1), (1,-1), (-1,1), (-1,-1)):
-        opts = {(x + ox*(pos[2026][i]-pos[a][i]),
-                 y + oy*(pos[2026][j]-pos[a][j]))
-                for a, (x, y) in ref.items()}
-        if len(opts) == 1: print(*opts.pop(), sep=",")
+           (d_A[a]+d_B[a]-side)//2) for a in (*ref, 2026)}
+x, y = pos[2026]
+(x1, y1), (x2, y2), (x3, y3) = ((pos[k][0]-x, pos[k][1]-y)
+                                  for k in ref)
+c1, c2, c3 = x2*y3-x3*y2, x3*y1-x1*y3, x1*y2-x2*y1
+print(*((c1*a + c2*b + c3*c)//(c1+c2+c3)
+        for a, b, c in zip(*ref.values())), sep=",")
