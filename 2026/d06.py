@@ -12,17 +12,18 @@ def bfs(start):
             if b not in dist: dist[b] = dist[a] + 1; q.append(b)
     return dist
 
-corns = [a for a in grid if len(grid[a]) == 2]
-d_A = bfs(corns[0])
-c_B = min(corns[1:], key=d_A.get)
-d_B, side = bfs(c_B), d_A[c_B]
+S = int(len(grid)**0.5) - 1
+c1 = bfs(next(a for a in grid if len(grid[a]) == 2))
+c2 = bfs(next(a for a in grid if len(grid[a]) == 2 and c1[a] == S))
 
 # P1
-print(next(a for a in grid if d_A[a] == d_B[a] == side))
+print(next(a for a in grid if c1[a] == c2[a] == S))
 
 # P2
-ref, x, y = [(47,30), (29,59), (56,35)], d_A[2026], d_B[2026]
-(x1, y1), (x2, y2), (x3, y3) = ((d_A[k]-x, d_B[k]-y) for k in (1, 2, 3))
-c1, c2, c3 = x2*y3 - x3*y2, x3*y1 - x1*y3, x1*y2 - x2*y1
-print(*((c1*a + c2*b + c3*c)//(c1+c2+c3)
-        for a, b, c in zip(*ref)), sep=",")
+cross = lambda a, b: a.real*b.imag - a.imag*b.real
+
+ref = [47+30j, 29+59j, 56+35j]
+a, b, c, t = (complex(c1[i], c2[i]) for i in (1, 2, 3, 2026))
+w1, w2, w3 = cross(b-t, c-t), cross(c-t, a-t), cross(a-t, b-t)
+p = sum(w * r for w, r in zip((w1, w2, w3), ref)) / (w1 + w2 + w3)
+print(round(p.real), round(p.imag), sep=",")
