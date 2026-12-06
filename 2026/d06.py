@@ -34,7 +34,7 @@ tx, ty = pos[2026]
 diff = {a: (tx-pos[a][0], ty-pos[a][1]) for a in coors}
 
 for i, j in ((0,1), (1,0)):
-    for sx, sy in ((1,1), (1,-1), (-1,1), (-1,-1)):
-        opts = {(x + sx*diff[a][i], y + sy*diff[a][j])
+    for ox, oy in ((1,1), (1,-1), (-1,1), (-1,-1)):
+        opts = {(x + ox*diff[a][i], y + oy*diff[a][j])
                 for a, (x, y) in coors.items()}
         if len(opts) == 1: print(*opts.pop(), sep=",")
