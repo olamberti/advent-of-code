@@ -12,9 +12,9 @@ def bfs(start):
             if b not in dist: dist[b] = dist[a] + 1; q.append(b)
     return dist
 
-cs = [a for a in grid if len(grid[a]) == 2]
-d_A = bfs(cs[0])
-c_B = min(cs[1:], key=d_A.get)
+corns = [a for a in grid if len(grid[a]) == 2]
+d_A = bfs(corns[0])
+c_B = min(corns[1:], key=d_A.get)
 d_B, side = bfs(c_B), d_A[c_B]
 
 # P1
