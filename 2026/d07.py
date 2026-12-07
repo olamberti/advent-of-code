@@ -1,19 +1,30 @@
-inst = open("d07.txt").read().splitlines()
+eqs = []
+cx = lambda x: complex(*map(int, x.split(",")))
 
-pos, q = {}, [i for i in inst]
+for r in open("d07.txt"):
+    match r.split():
+        case a, _, _, n:       eqs.append({a: 1, 1: cx(n)})
+        case a, _, n, _, b:    eqs.append({a: 1, b: -1, 1: cx(n)})
+        case a, _, _, b, _, c: eqs.append({a: 2, b: -1, c: -1, 1: 0})
 
-while "SHOVEL" not in pos:
-    r = q.pop(0)
-    i = r.split()
-    if "at" in i:
-        pos[i[0]] = (*map(int, i[-1].split(",")),)
-    elif "from" in i and i[-1] in pos:
-        rel = (*map(int, i[2].split(",")),)
-        pos[i[0]] = tuple(a + b for a, b in zip(pos[i[-1]], rel))
-    elif "between" in i and i[-3] in pos and i[-1] in pos:
-        pos[i[0]] = tuple((a + b) // 2 for a, b in zip(pos[i[-3]], pos[i[-1]]))
-    else:
-        q.append(r)
+pos = sorted({k for eq in eqs for k in eq if k != 1})
+mat = [[eq.get(p, 0) for p in pos + [1]] for eq in eqs]
 
-print(*pos["SHOVEL"],sep=",")
-# p2 tbd
+m, row, eps = len(mat), 0, 1e-10
+
+for col in range(len(pos)):
+    if row == m: break
+    k = max(range(row, m), key=lambda k: abs(mat[k][col]))
+    if abs(mat[k][col]) < eps: continue
+
+    mat[row], mat[k] = mat[k], mat[row]
+    mat[row] = [a / mat[row][col] for a in mat[row]]
+
+    for j in range(m):
+        if j != row and abs(f := mat[j][col]) > eps:
+            mat[j] = [a - f*b for a, b in zip(mat[j], mat[row])]
+    row += 1
+
+for p in ("SHOVEL", "X"):
+    z = next(r[-1] for r in mat if r[pos.index(p)] == 1)
+    print(f"{round(z.real)},{round(z.imag)}")
