@@ -1,30 +1,20 @@
-eqs = []
-cx = lambda x: complex(*map(int, x.split(",")))
+eqs, cx = [], lambda x: complex(*map(int, x.split(",")))
 
 for r in open("d07.txt"):
     match r.split():
-        case a, _, _, n:       eqs.append({a: 1, 1: cx(n)})
-        case a, _, n, _, b:    eqs.append({a: 1, b: -1, 1: cx(n)})
-        case a, _, _, b, _, c: eqs.append({a: 2, b: -1, c: -1, 1: 0})
+        case p,_,_,n: eqs.append({p: 1, 1: cx(n)})
+        case p1,_,n,_,p2: eqs.append({p1: 1, p2: -1, 1: cx(n)})
+        case p1,_,_,p2,_,p3: eqs.append({p1: 2, p2: -1, p3: -1, 1: 0})
 
-pos = sorted({k for eq in eqs for k in eq if k != 1})
-mat = [[eq.get(p, 0) for p in pos + [1]] for eq in eqs]
-
-m, row = len(mat), 0
-
-for col in range(len(pos)):
-    if row == m: break
-    k = max(range(row, m), key=lambda k: abs(mat[k][col]))
-    if not mat[k][col]: continue
-
-    mat[row], mat[k] = mat[k], mat[row]
-    mat[row] = [a / mat[row][col] for a in mat[row]]
-
-    for j in range(m):
-        if j != row and (f := mat[j][col]):
-            mat[j] = [a - f*b for a, b in zip(mat[j], mat[row])]
-    row += 1
+# Gauss-Jordan elimination
+for e1 in eqs:
+    piv = next(v for v in e1 if e1[v] and v != 1)
+    n = e1[piv]
+    for v in e1: e1[v] /= n
+    for e2 in eqs:
+        if e2 is not e1 and (f := e2.get(piv)):
+            for v in e1: e2[v] = e2.get(v, 0) - f*e1[v]
 
 for p in ("SHOVEL", "X"):
-    z = next(r[-1] for r in mat if r[pos.index(p)] == 1)
+    z = next(eq[1] for eq in eqs if eq.get(p))
     print(f"{round(z.real)},{round(z.imag)}")
