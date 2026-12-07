@@ -10,18 +10,18 @@ for r in open("d07.txt"):
 pos = sorted({k for eq in eqs for k in eq if k != 1})
 mat = [[eq.get(p, 0) for p in pos + [1]] for eq in eqs]
 
-m, row, eps = len(mat), 0, 1e-10
+m, row = len(mat), 0
 
 for col in range(len(pos)):
     if row == m: break
     k = max(range(row, m), key=lambda k: abs(mat[k][col]))
-    if abs(mat[k][col]) < eps: continue
+    if not mat[k][col]: continue
 
     mat[row], mat[k] = mat[k], mat[row]
     mat[row] = [a / mat[row][col] for a in mat[row]]
 
     for j in range(m):
-        if j != row and abs(f := mat[j][col]) > eps:
+        if j != row and (f := mat[j][col]):
             mat[j] = [a - f*b for a, b in zip(mat[j], mat[row])]
     row += 1
 
