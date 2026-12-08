@@ -1,6 +1,5 @@
-N = 100000000000000
 seed, S, L = [r.strip().split(': ')[1] for r in open("d08.txt")]
-S, L = map(int, [S, L])
+S, L, N = *map(int, [S, L]), 100000000000000
 
 def f(n):
     if n < len(seed): return seed[n]
