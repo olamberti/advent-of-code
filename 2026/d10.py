@@ -8,8 +8,8 @@ for block in open("d10.txt").read().strip().split("\n\n"):
     D = (1, -1, W, -W)
     grid = {x+y*W: c for y, row in enumerate(rows)
                      for x, c in enumerate(row) if c != "#"}
-    rs = tuple(p for p in grid if grid[p] == "@")
-    dist = {p: 0 for p in grid if grid[p] == "S"}
+    rs = tuple(p for p, c in grid.items() if c == "@")
+    dist = {p: 0 for p, c in grid.items() if c == "S"}
 
     # P1 - BFS
     q = list(dist)
@@ -31,10 +31,12 @@ for block in open("d10.txt").read().strip().split("\n\n"):
         if t == c:
             p2 *= c
             break
+        c += 1
         for d in D:
             nrs = tuple(p+d if p+d in grid else p for p in rs)
-            if c+1 < seen.get(nrs, float("inf")):
-                seen[nrs] = c+1
-                hq.heappush(front, (c+1+h(nrs), -c-1, nrs))
+            if c < seen.get(nrs, c+1):
+                seen[nrs] = c
+                hq.heappush(front, (c+h(nrs), -c, nrs))
+
 print(p1)
 print(p2)
