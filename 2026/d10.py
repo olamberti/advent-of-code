@@ -10,6 +10,7 @@ for block in open("d10.txt").read().strip().split("\n\n"):
                      for x, c in enumerate(row) if c != "#"}
     rs = tuple(p for p, c in grid.items() if c == "@")
     dist = {p: 0 for p, c in grid.items() if c == "S"}
+    adj = {p: tuple(p+d if p+d in grid else p for d in D) for p in grid}
 
     # P1 - BFS
     q = list(dist)
@@ -32,8 +33,7 @@ for block in open("d10.txt").read().strip().split("\n\n"):
             p2 *= c
             break
         c += 1
-        for d in D:
-            nrs = tuple(p+d if p+d in grid else p for p in rs)
+        for nrs in zip(*[adj[r] for r in rs]):
             if c < seen.get(nrs, c+1):
                 seen[nrs] = c
                 hq.heappush(front, (c+h(nrs), -c, nrs))
