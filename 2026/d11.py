@@ -1,5 +1,5 @@
-inf = float("inf")
-acc, ds = 2026, {-inf: 1, inf: -1}
+acc, inf = 2026, float("inf")
+ds = {-inf: 1, inf: -1}
 
 for line in open("d11.txt"):
     a, _, b, *k = line.split()[2:]
@@ -11,11 +11,10 @@ for line in open("d11.txt"):
     if (acc >= c) == gt: acc = n + s*acc
 
     # P2
-    l, r = {}, {}
-    for x, d in ds.items(): (l if x<c else r)[x] = d
-    w = sum(l.values())
-    l[c], r[c] = -w, r.get(c, 0) + w
-    mov, stat = (r, l) if gt else (l, r)
+    mov, stat = {}, {}
+    for x, d in ds.items(): (mov if (x>=c)==gt else stat)[x] = d
+    w = sum(mov.values())
+    mov[c], stat[c] = mov.get(c, 0) - w, stat.get(c, 0) + w
     for x, d in mov.items():
         y = n + s*x + (s<0)
         stat[y] = stat.get(y, 0) + s*d
